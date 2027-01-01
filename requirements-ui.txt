@@ -1,0 +1,3 @@
+# requirements-ui.txt
+# Optional pygame window used by server/ui/app.py. Not needed if it fails to install: server/ui/app_tk.py is the automatic fallback.
+pygame-ce

@@ -1,0 +1,12 @@
+# .gitignore: files Git should not upload (private virtual environment, caches, generated databases and recordings).
+
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/recordings/*
+data/*.db
+data/*.db-wal
+data/*.db-shm
+!data/recordings/.gitkeep
+!data/recordings/README.md

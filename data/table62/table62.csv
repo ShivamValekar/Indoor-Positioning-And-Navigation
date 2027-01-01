@@ -1,0 +1,8 @@
+method,mean_m,rmse_m,p90_m,median_m,availability
+Trilateration (BLE only),2.101,2.293,3.356,2.014,1.000
+Trilateration (Wi-Fi only),6.513,6.682,8.318,6.520,1.000
+Trilateration (BLE + Wi-Fi),2.381,2.653,4.028,2.207,1.000
+KNN fingerprinting (BLE + Wi-Fi),0.574,0.649,0.983,0.538,1.000
+Trilateration + EKF,2.184,2.360,3.377,2.113,1.000
+KNN + EKF,0.575,0.648,0.989,0.542,1.000
+(extra) Trilateration BLE only + EKF,1.782,1.900,2.638,1.770,1.000

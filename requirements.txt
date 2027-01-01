@@ -1,0 +1,10 @@
+# requirements.txt
+#
+# Required Python libraries. Installed by run_windows.bat / run_mac_linux.sh or `python -m pip install -r requirements.txt`.
+# numpy: KNN maths | scipy: trilateration solver | pyyaml: reads config/*.yaml | pyserial: USB tag | pytest: tests
+
+numpy
+scipy
+pyyaml
+pyserial
+pytest

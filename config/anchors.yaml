@@ -1,0 +1,21 @@
+# config/anchors.yaml
+#
+# WHAT IT DOES: lists the fixed BLE beacons (address, x/y position in metres, strength at 1 m) and the Wi-Fi routers.
+# HOW IT CONNECTS: read by server/config.py. Beacon positions are used by positioning/trilateration.py and drawn by ui/;
+#                  the simulator (ingest/simulator.py) uses beacons AND routers to create fake signals.
+#                  For real hardware, `mac` must equal the beacon id your tag reports (docs/data-format.md).
+
+# Coordinates in metres. Origin = top-left corner of the map, x -> right, y -> down.
+# `mac` must match the "id" your tag reports for that beacon (see docs/data-format.md).
+ble_anchors:
+  - {id: A1, mac: "AA:BB:CC:00:00:01", x: 1.0, y: 1.0, floor: 0, tx_power_1m: -59}
+  - {id: A2, mac: "AA:BB:CC:00:00:02", x: 8.0, y: 1.0, floor: 0, tx_power_1m: -59}
+  - {id: A3, mac: "AA:BB:CC:00:00:03", x: 1.0, y: 6.0, floor: 0, tx_power_1m: -59}
+  - {id: A4, mac: "AA:BB:CC:00:00:04", x: 8.0, y: 6.0, floor: 0, tx_power_1m: -59}
+
+# Ambient Wi-Fi routers. Positions are only needed by the simulator
+# (the engine uses Wi-Fi via fingerprints, not geometry).
+wifi_aps:
+  - {id: W1, bssid: "11:22:33:00:00:01", x: -1.5, y: 3.5, floor: 0, tx_power_1m: -40, channel: 1}
+  - {id: W2, bssid: "11:22:33:00:00:02", x: 10.5, y: 3.5, floor: 0, tx_power_1m: -40, channel: 6}
+  - {id: W3, bssid: "11:22:33:00:00:03", x: 4.5,  y: -1.5, floor: 0, tx_power_1m: -40, channel: 11}

@@ -1,0 +1,44 @@
+# config/settings.yaml
+#
+# WHAT IT DOES: the control panel. Which tag to listen to (sim / serial / udp), simulator noise, smoothing, KNN and trilateration
+#               settings, Wi-Fi check, survey length and the paths of the other files.
+# HOW IT CONNECTS: read by server/config.py (load_settings) and from there by every part of the system.
+#                  Edit it to change behaviour; no code change needed.
+
+# ---- Where do tag messages come from?  sim | serial | udp ----
+source: sim
+serial: {port: COM3, baud: 115200}      # Linux: /dev/ttyACM0   macOS: /dev/tty.usbmodemXXXX
+udp:    {host: 0.0.0.0, port: 5005}     # phone / ESP32 over Wi-Fi send JSON here
+
+# ---- Simulator (only used when source: sim) ----
+sim:
+  rate_hz: 10
+  noise_db: 3.0          # BLE shadowing noise (std dev)
+  wifi_noise_db: 4.0
+  wall_loss_db: 3.0      # extra loss per obstacle cell crossed
+  path_loss_n: 2.7       # "true" world exponent (engine assumes a different one on purpose)
+  drop_prob: 0.1         # chance a beacon is not heard in a message
+  wifi_mode: scan        # scan | energy | both | none
+  start: [4.5, 3.5]
+
+paths:
+  anchors: config/anchors.yaml
+  map: config/map_room1.txt
+  db: data/ips.db
+  ground_truth: data/ground_truth/points.csv
+
+map: {cell_size_m: 0.5, floor: 0}
+
+smoothing: {window: 5, max_age_s: 3.0}
+
+positioning:
+  path_loss_n: 2.2
+  missing_rssi: -100
+  knn: {k: 3, min_match_keys: 2}
+  trilateration: {min_anchors: 3, min_rssi: -95}
+  position_smoothing_alpha: 0.5      # 1.0 = no smoothing, 0.2 = very smooth/laggy
+
+wifi_check: {enabled: true, max_disagreement_m: 4.0, k: 3}
+
+survey: {duration_s: 10, max_messages: 100, min_samples: 3, auto_grid_spacing_m: 1.0}
+evaluation: {duration_s: 5, settle_last_n: 20}
