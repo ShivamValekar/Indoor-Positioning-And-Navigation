@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Indoor Positioning and Navigation (BLE + Wi-Fi signal strength)
 
 GPS does not work well indoors. This project finds where a small tag is inside a room, shows it on a map and guides the
@@ -214,3 +215,4 @@ git push
 ## Roadmap
 Firmware for the beacon and tag, phone app, hardware trials with ER-BLE-V9.0, Angle-of-Arrival, Bluetooth 6.0 channel
 sounding, multi-floor support, Kalman filter inside the live pipeline.
+=======
